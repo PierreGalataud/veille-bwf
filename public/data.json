@@ -1,6 +1,6 @@
 {
-  "generatedAt" : "2026-11-29T20:11:23.578810556Z",
-  "weekLabel" : "Semaine du 23 – 29 novembre 2026",
+  "generatedAt" : "2026-11-30T07:16:50.957559982Z",
+  "weekLabel" : "Semaine du 30 novembre – 6 décembre 2026",
   "current" : [ {
     "name" : "Syed Modi India International 2026",
     "tier" : "300",
@@ -8,9 +8,30 @@
     "dates" : "24 – 29 novembre 2026",
     "prize" : "250 000 $",
     "timezone" : "—",
-    "dayLabel" : "Jour 6 / 6 · 29 novembre",
-    "status" : "en_cours",
-    "champions" : null,
+    "dayLabel" : "Terminé · 29 novembre",
+    "status" : "termine",
+    "champions" : {
+      "ms" : {
+        "name" : "Arnaud Merklé",
+        "country" : "FRA"
+      },
+      "ws" : {
+        "name" : "Supanida Katethong",
+        "country" : "THA"
+      },
+      "md" : {
+        "name" : "Na Sung-seung / Wang Chan",
+        "country" : "KOR"
+      },
+      "wd" : {
+        "name" : "Isyana Syahira Meida / Rinjani Kwinnara Nastine",
+        "country" : "INA"
+      },
+      "xd" : {
+        "name" : "Wee Yee Hern / Vannee Gobi",
+        "country" : "MAS"
+      }
+    },
     "seeds" : [ ],
     "frenchStatus" : {
       "present" : false,
