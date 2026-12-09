@@ -1,42 +1,21 @@
 {
-  "generatedAt" : "2026-12-08T17:55:36.943837449Z",
+  "generatedAt" : "2026-12-09T03:30:02.477245510Z",
   "weekLabel" : "Semaine du 7 – 13 décembre 2026",
   "current" : [ {
-    "name" : "Syed Modi India International 2026",
-    "tier" : "300",
-    "location" : "Lucknow, IND",
-    "dates" : "24 – 29 novembre 2026",
-    "prize" : "250 000 $",
+    "name" : "HSBC BWF World Tour Finals 2026",
+    "tier" : "wtf",
+    "location" : "Hangzhou, CHN",
+    "dates" : "9 – 13 décembre 2026",
+    "prize" : "3 500 000 $",
     "timezone" : "—",
-    "dayLabel" : "Terminé · 29 novembre",
-    "status" : "termine",
-    "champions" : {
-      "ms" : {
-        "name" : "Arnaud Merklé",
-        "country" : "FRA"
-      },
-      "ws" : {
-        "name" : "Supanida Katethong",
-        "country" : "THA"
-      },
-      "md" : {
-        "name" : "Na Sung-seung / Wang Chan",
-        "country" : "KOR"
-      },
-      "wd" : {
-        "name" : "Isyana Syahira Meida / Rinjani Kwinnara Nastine",
-        "country" : "INA"
-      },
-      "xd" : {
-        "name" : "Wee Yee Hern / Vannee Gobi",
-        "country" : "MAS"
-      }
-    },
+    "dayLabel" : "Jour 1 / 5 · 9 décembre",
+    "status" : "en_cours",
+    "champions" : null,
     "seeds" : [ ],
     "frenchStatus" : {
-      "present" : false,
-      "title" : "Aucun Français engagé",
-      "note" : "Aucun Français au tableau (Wikipédia).",
+      "present" : true,
+      "title" : "Français au tableau",
+      "note" : "Français au tableau, résultats non disponibles sur Wikipédia.",
       "confirm" : false
     }
   } ],
@@ -145,10 +124,5 @@
       "value" : "German Open · Vainqueur"
     } ]
   } ],
-  "upcoming" : [ {
-    "dates" : "9 – 13 décembre",
-    "name" : "HSBC BWF World Tour Finals 2026",
-    "tier" : "wtf",
-    "french" : "FR : engagés"
-  } ]
+  "upcoming" : [ ]
 }
