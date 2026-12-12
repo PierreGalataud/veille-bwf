@@ -1,5 +1,5 @@
 {
-  "generatedAt" : "2026-12-11T09:01:10.083447660Z",
+  "generatedAt" : "2026-12-12T05:31:46.538886193Z",
   "weekLabel" : "Semaine du 7 – 13 décembre 2026",
   "current" : [ {
     "name" : "HSBC BWF World Tour Finals 2026",
@@ -8,14 +8,14 @@
     "dates" : "9 – 13 décembre 2026",
     "prize" : "3 500 000 $",
     "timezone" : "—",
-    "dayLabel" : "Jour 3 / 5 · 11 décembre",
+    "dayLabel" : "Jour 4 / 5 · 12 décembre",
     "status" : "en_cours",
     "champions" : null,
     "seeds" : [ ],
     "frenchStatus" : {
       "present" : true,
       "title" : "Français au tableau",
-      "note" : "Français au tableau, résultats non disponibles sur Wikipédia.",
+      "note" : "Christo Popov — Group stage",
       "confirm" : false
     }
   } ],
