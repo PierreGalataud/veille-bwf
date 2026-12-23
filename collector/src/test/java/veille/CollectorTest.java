@@ -3,7 +3,11 @@ package veille;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -11,6 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -78,6 +83,19 @@ class CollectorTest {
             assertEquals("750", BwfCalendar.tierOf("HSBC BWF World Tour Super 750"));
             assertEquals("500", BwfCalendar.tierOf("HSBC BWF World Tour Super 500"));
             assertEquals("300", BwfCalendar.tierOf("HSBC BWF World Tour Super 300"));
+        }
+
+        /** VÉRIFIÉ : la page 2027 (sponsor pas encore annoncé) écrit « BWF World Tour
+         *  Super 500 », sans « HSBC ». Le sponsor est optionnel ; « BWF Tour Super
+         *  100 » (sans « World ») reste exclu. */
+        @Test
+        void tierOfAccepteLeWorldTourSansSponsor() {
+            assertEquals("1000", BwfCalendar.tierOf("BWF World Tour Super 1000"));
+            assertEquals("500", BwfCalendar.tierOf("BWF World Tour Super 500"));
+            assertEquals("wtf", BwfCalendar.tierOf("BWF World Tour Finals"));
+            assertEquals("750", BwfCalendar.tierOf("Acme Corp BWF World Tour Super 750"));
+            assertNull(BwfCalendar.tierOf("BWF Tour Super 100"));
+            assertNull(BwfCalendar.tierOf("BWF World Tour"));
         }
 
         /** Périmètre élargi : Championnats du monde et championnats continentaux
@@ -148,6 +166,118 @@ class CollectorTest {
             assertNull(BwfCalendar.formatPrize(null));
             // Séparateur de milliers = espace insécable fine U+202F (cf. CLAUDE.md).
             assertEquals("500 000 $", BwfCalendar.formatPrize("PRIZE MONEY US$ 500,000"));
+        }
+    }
+
+    // ------------------------------------------------------------
+    // Fin de saison : repli sur le calendrier de l'année suivante
+    // ------------------------------------------------------------
+    @Nested
+    class RepliAnnee {
+
+        /** Fixture minimale d'une page calendrier BWF (mêmes sélecteurs que la
+         *  vraie) : une section de mois, une ligne par tournoi {catégorie, nom, jours}. */
+        private Document page(int selectedYear, String month, String[]... rows) {
+            StringBuilder h = new StringBuilder()
+                    .append("<select id=\"year\"><option value=\"").append(selectedYear)
+                    .append("\" selected='selected'>").append(selectedYear).append("</option></select>")
+                    .append("<div class=\"item-results\"><h2 class=\"bwf-title_under--red\">")
+                    .append(month).append("</h2><table>");
+            for (String[] r : rows) {
+                h.append("<tr><td width=\"10%\">").append(r[2]).append("</td>")
+                 .append("<td width=\"34%\"><div class=\"name\"><a>").append(r[1]).append("</a></div></td>")
+                 .append("<td><span class=\"country_code\">MAS</span></td>")
+                 .append("<td width=\"14%\"><div class=\"category\"><div class=\"name\">")
+                 .append(r[0]).append("</div></div></td>")
+                 .append("<td width=\"12%\"><div class=\"category\">Kuala Lumpur</div></td></tr>");
+            }
+            return Jsoup.parse(h.append("</table></div>").toString());
+        }
+
+        /** Le 23/12/2026, « Remaining 2026 » ne contient qu'un International Series :
+         *  ce n'est pas une panne, on bascule sur 2027 — pas d'exception. Les dates
+         *  sont ancrées sur l'année DEMANDÉE (2027). */
+        @Test
+        void pageSansTournoiDeNosCategoriesDeclencheLeRepliDAnnee() throws Exception {
+            Document fin2026 = page(2026, "DECEMBER",
+                    new String[]{"International Series", "Some International 2026", "27 - 30"});
+            Document saison2027 = page(2027, "JANUARY",
+                    new String[]{"BWF World Tour Super 1000", "Malaysia Open 2027", "05 - 10"});
+            List<Integer> demandees = new ArrayList<>();
+
+            List<Tournament> got = BwfCalendar.fetchSeason(2026, y -> {
+                demandees.add(y);
+                return y == 2026 ? fin2026 : saison2027;
+            });
+
+            assertEquals(List.of(2026, 2027), demandees);
+            assertEquals(1, got.size());
+            assertEquals("Malaysia Open 2027", got.get(0).name());
+            assertEquals("1000", got.get(0).tier());
+            assertEquals(LocalDate.of(2027, 1, 5), got.get(0).start());
+            assertEquals(LocalDate.of(2027, 1, 10), got.get(0).end());
+        }
+
+        /** Saison en cours avec des tournois retenus : aucun appel pour l'année suivante. */
+        @Test
+        void pasDeRepliQuandLAnneeCouranteSuffit() throws Exception {
+            Document p = page(2026, "JUNE",
+                    new String[]{"HSBC BWF World Tour Super 500", "Australian Open 2026", "09 - 14"});
+            List<Integer> demandees = new ArrayList<>();
+            List<Tournament> got = BwfCalendar.fetchSeason(2026, y -> { demandees.add(y); return p; });
+            assertEquals(List.of(2026), demandees);
+            assertEquals(1, got.size());
+        }
+
+        /** Rien de nos catégories NI cette année NI la suivante : exception, avec le
+         *  message « aucun de nos catégories », pas « structure invalide ». */
+        @Test
+        void aucuneCategorieSurLesDeuxAnneesLeveAvecLeBonMessage() {
+            Document p26 = page(2026, "DECEMBER",
+                    new String[]{"International Series", "A International 2026", "27 - 30"});
+            Document p27 = page(2027, "JANUARY",
+                    new String[]{"Future Series", "B Future Series 2027", "05 - 08"});
+            IllegalStateException ex = assertThrows(IllegalStateException.class,
+                    () -> BwfCalendar.fetchSeason(2026, y -> y == 2026 ? p26 : p27));
+            assertTrue(ex.getMessage().contains("2026 : 1 tournoi(s) lu(s), aucun de nos catégories"),
+                    ex.getMessage());
+            assertTrue(ex.getMessage().contains("2027 : 1 tournoi(s) lu(s), aucun de nos catégories"),
+                    ex.getMessage());
+            assertFalse(ex.getMessage().contains("structure invalide"), ex.getMessage());
+        }
+
+        /** Page vide / structure méconnaissable = PANNE : exception immédiate, sans
+         *  aller masquer la casse avec l'année suivante. */
+        @Test
+        void pageVideLeveStructureInvalideSansRepli() {
+            List<Integer> demandees = new ArrayList<>();
+            IllegalStateException ex = assertThrows(IllegalStateException.class,
+                    () -> BwfCalendar.fetchSeason(2026, y -> {
+                        demandees.add(y);
+                        return Jsoup.parse("<html><body>Maintenance</body></html>");
+                    }));
+            assertEquals(List.of(2026), demandees);
+            assertTrue(ex.getMessage().contains("page vide / structure invalide"), ex.getMessage());
+        }
+
+        /** Le site a ignoré le filtre d'année (sert 2026 quand on demande 2027) : dater
+         *  ses lignes en 2027 serait faux → page invalide, jamais un faux calendrier. */
+        @Test
+        void anneeServieDifferenteDeLaDemandeEstInvalide() {
+            Document p26 = page(2026, "DECEMBER",
+                    new String[]{"International Series", "A International 2026", "27 - 30"});
+            Document ignore = page(2026, "JANUARY",
+                    new String[]{"BWF World Tour Super 1000", "Malaysia Open", "05 - 10"});
+            IllegalStateException ex = assertThrows(IllegalStateException.class,
+                    () -> BwfCalendar.fetchSeason(2026, y -> y == 2026 ? p26 : ignore));
+            assertTrue(ex.getMessage().contains("2027 : page vide / structure invalide (année servie 2026"),
+                    ex.getMessage());
+        }
+
+        @Test
+        void urlDuFiltreDAnnee() {
+            assertEquals("https://corporate.bwfbadminton.com/events/calendar/2027/remaining/0/all/",
+                    BwfCalendar.yearUrl(2027));
         }
     }
 

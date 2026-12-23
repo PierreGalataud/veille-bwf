@@ -33,9 +33,11 @@ Le filtre se fait sur la **CATÉGORIE** de la ligne, pas sur le nom (`BwfCalenda
 
 **Les libellés à rejeter ne diffèrent que d'UN mot de ceux à garder.** D'où deux
 régimes d'appariement dans `tierOf`, volontairement différents :
-- World Tour : **préfixe** `HSBC BWF World Tour` + niveau — souple (un changement
-  de sponsor ne doit pas vider le tableau de bord), et sans risque de confusion
-  (aucune catégorie junior ne porte ce préfixe) ;
+- World Tour : **préfixe** `[sponsor] BWF World Tour` + niveau (0 à 3 mots de
+  sponsor) — souple (un changement de sponsor ne doit pas vider le tableau de bord ;
+  VÉRIFIÉ : 2026 écrit `HSBC BWF World Tour …`, la page 2027 `BWF World Tour …` sans
+  sponsor), et sans risque de confusion (aucune catégorie junior ne porte ce
+  préfixe ; `BWF Tour Super 100` n'a pas « World ») ;
 - championnats : libellé **EXACT** normalisé (minuscules, accents, tiret U+2013 du
   « Grade 1 – … » ramené au tiret simple, espaces compactés). Un `contains()` ferait
   passer le Mondial junior — verrouillé par `tierOfRejetteLesVariantesJuniorsSeniorsEtEquipes`.
@@ -261,6 +263,18 @@ calendrier fusionné, jamais sur le seul fetch.
   `Grade 1 – Individual Tournaments` et `Continental Individual Championships`).
   La ligne détail contient le GUID TournamentSoftware (identifiant seulement, PAS
   pour scraper le site).
+- **Filtre d'année + repli de fin de saison** (`BwfCalendar.fetchSeason`). Les
+  filtres sont des segments d'URL (VÉRIFIÉ dans `calendar.js` du site) :
+  `/events/calendar/{année}/{remaining|all}/{id catégorie}/{slug}/`, `0/all` =
+  toutes catégories ; on demande `{année}/remaining/0/all/`. Après les World Tour
+  Finals, « Remaining » de l'année courante ne contient plus rien de nos catégories
+  (VÉRIFIÉ le 23/12/2026 : un seul International Series) → on lit l'année SUIVANTE.
+  Exception seulement si l'année suivante ne donne rien non plus, avec un message
+  qui distingue « page vide / structure invalide » (PANNE : levée tout de suite,
+  SANS repli, pour ne pas masquer la casse) de « aucun de nos catégories ».
+  PIÈGE : la variable JS `currentYear` vaut l'année DU JOUR même sur la page 2027 —
+  les dates sont ancrées sur l'année DEMANDÉE, et une page dont l'option
+  sélectionnée de `#year` contredit la demande est invalide.
 - **Wikipédia — page tournoi** (`WikiTournament`, Source A) : on ne DEVINE jamais
   l'URL (le suffixe « (badminton) » est irrégulier) — on cherche via l'API
   (`list=search`), on retient le titre commençant par l'année visée + partageant un

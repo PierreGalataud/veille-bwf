@@ -42,21 +42,98 @@ final class BwfCalendar {
         for (int i = 0; i < en.length; i++) MONTH_NUM.put(en[i], i + 1);
     }
 
-    /** Télécharge et parse le calendrier (source PRIMAIRE : tout échec remonte). */
-    static List<Tournament> fetchTournaments() throws Exception {
-        Document doc = Http.fetch(CAL_URL);
-        return parseTournaments(doc, extractYear(doc));
+    /**
+     * Calendrier de la saison de {@code today} — ou de la SUIVANTE si la saison est
+     * finie (source PRIMAIRE : tout échec remonte). Cf. {@link #fetchSeason}.
+     */
+    static List<Tournament> fetchTournaments(LocalDate today) throws Exception {
+        return fetchSeason(today.getYear(), year -> Http.fetch(yearUrl(year)));
     }
 
-    private static int extractYear(Document doc) {
-        Matcher m = Pattern.compile("currentYear\\s*=\\s*'(\\d{4})'").matcher(doc.outerHtml());
-        if (m.find()) {
-            return Integer.parseInt(m.group(1));
+    /**
+     * URL du calendrier d'une année, filtre « Remaining » (ce que sert la page par
+     * défaut). VÉRIFIÉ dans {@code calendar.js} du site : les filtres sont des
+     * segments de chemin {@code {année}/{remaining|all}/{id catégorie}/{slug}/},
+     * {@code 0/all} = toutes catégories. Le filtre propose 2025 → 2028.
+     */
+    static String yearUrl(int year) {
+        return CAL_URL + year + "/remaining/0/all/";
+    }
+
+    /** Source d'une page de calendrier par année (réseau en prod, fixture en test). */
+    @FunctionalInterface
+    interface PageSource {
+        Document fetch(int year) throws Exception;
+    }
+
+    /**
+     * Lecture d'une page : {@code invalid} non null = page vide / structure
+     * méconnaissable ; sinon {@code rows} lignes de tournoi lues (toutes
+     * catégories), dont {@code tournaments} retenues par nos filtres.
+     */
+    record Page(int year, String invalid, int rows, List<Tournament> tournaments) {}
+
+    /**
+     * Tournois retenus pour {@code year}, avec REPLI sur {@code year + 1}.
+     *
+     * <p>POURQUOI : en fin de saison (après les World Tour Finals, mi-décembre), le
+     * filtre « Remaining » de l'année courante ne contient plus rien de nos
+     * catégories (VÉRIFIÉ le 23/12/2026 : un seul International Series). Ce n'est
+     * pas une panne : la saison est finie, on passe au calendrier suivant.
+     *
+     * <p>Le repli ne vaut QUE pour « page lisible, aucun tournoi de nos
+     * catégories ». Une page vide ou de structure méconnaissable est une PANNE :
+     * on lève tout de suite, sans masquer la casse avec l'année suivante. Le
+     * message d'exception distingue les deux cas ({@link #diagnose}).
+     */
+    static List<Tournament> fetchSeason(int year, PageSource source) throws Exception {
+        Page current = readPage(source.fetch(year), year);
+        if (current.invalid() != null) throw new IllegalStateException(diagnose(current));
+        if (!current.tournaments().isEmpty()) return current.tournaments();
+
+        Page next;
+        try {
+            next = readPage(source.fetch(year + 1), year + 1);
+        } catch (Exception ex) {
+            throw new IllegalStateException(diagnose(current)
+                    + " ; repli sur " + (year + 1) + " impossible : " + ex.getMessage(), ex);
         }
-        return Window.today().getYear();   // année de référence = Europe/Paris (cf. Window)
+        if (next.invalid() == null && !next.tournaments().isEmpty()) return next.tournaments();
+        throw new IllegalStateException(diagnose(current) + " ; " + diagnose(next));
     }
 
-    private static List<Tournament> parseTournaments(Document doc, int year) {
+    /** Message d'erreur : PANNE (structure) vs saison sans tournoi de nos catégories. */
+    static String diagnose(Page p) {
+        if (p.invalid() != null) {
+            return "calendrier BWF " + p.year() + " : page vide / structure invalide ("
+                    + p.invalid() + ")";
+        }
+        return "calendrier BWF " + p.year() + " : " + p.rows()
+                + " tournoi(s) lu(s), aucun de nos catégories (World Tour, Mondiaux, Euros)";
+    }
+
+    /**
+     * Lit une page de calendrier pour l'année DEMANDÉE. Les dates sont ancrées sur
+     * {@code year}, pas sur la variable JS {@code currentYear} : VÉRIFIÉ, la page
+     * 2027 porte encore {@code currentYear = '2026'} (l'année du jour, pas celle
+     * affichée). L'année affichée est l'option sélectionnée du filtre {@code #year} :
+     * si elle contredit la demande, le site a ignoré le filtre et dater ses lignes
+     * en {@code year} serait faux → page invalide.
+     */
+    static Page readPage(Document doc, int year) {
+        Element selected = doc.selectFirst("select#year option[selected]");
+        if (selected != null && !selected.attr("value").trim().equals(String.valueOf(year))) {
+            return new Page(year, "année servie " + selected.attr("value").trim()
+                    + " au lieu de " + year, 0, List.of());
+        }
+        int[] rows = {0};
+        List<Tournament> tournaments = parseTournaments(doc, year, rows);
+        if (rows[0] == 0) return new Page(year, "aucune ligne de tournoi lisible", 0, List.of());
+        return new Page(year, null, rows[0], tournaments);
+    }
+
+    /** {@code rowCount[0]} reçoit le nombre de lignes de tournoi lues, TOUTES catégories. */
+    private static List<Tournament> parseTournaments(Document doc, int year, int[] rowCount) {
         List<Tournament> out = new ArrayList<>();
 
         // Chaque mois = une section .item-results avec un titre <h2> et une table.
@@ -74,6 +151,7 @@ final class BwfCalendar {
                 Element catEl = row.selectFirst("td[width=14%] .category .name");
                 if (catEl == null) continue;
                 String category = catEl.text().trim();
+                rowCount[0]++;
                 String tier = tierOf(category);
                 if (tier == null) continue; // catégorie hors périmètre (cf. tierOf)
 
@@ -187,7 +265,7 @@ final class BwfCalendar {
      * Mappe la catégorie BWF vers un tier, ou {@code null} si hors périmètre.
      * <p>Deux régimes, volontairement différents :
      * <ol>
-     *   <li>World Tour : préfixe « HSBC BWF World Tour » + niveau. Souple (un
+     *   <li>World Tour : préfixe « [sponsor] BWF World Tour » + niveau. Souple (un
      *       changement de sponsor ne doit pas vider le tableau de bord) et sans
      *       risque de confusion — aucune catégorie junior ne porte ce préfixe, et
      *       « BWF Tour Super 100 » ne le porte pas non plus, donc reste exclu ;</li>
@@ -200,16 +278,25 @@ final class BwfCalendar {
     static String tierOf(String category) {
         if (category == null) return null;
         String c = normalizeCategory(category);
-        if (c.startsWith("hsbc bwf world tour")) {
+        if (WORLD_TOUR.matcher(c).find()) {
             if (c.contains("super 1000")) return "1000";
             if (c.contains("super 750")) return "750";
             if (c.contains("super 500")) return "500";
             if (c.contains("super 300")) return "300";
             if (c.contains("finals")) return "wtf";
-            return null; // « HSBC BWF World Tour » sans niveau → ignoré
+            return null; // « BWF World Tour » sans niveau → ignoré
         }
         return EXACT_TIER.get(c);
     }
+
+    /**
+     * « BWF World Tour » en tête, précédé d'au plus trois mots de SPONSOR.
+     * VÉRIFIÉ : 2026 écrit « HSBC BWF World Tour Super 500 », la page 2027 (sponsor
+     * pas encore annoncé) « BWF World Tour Super 500 ». Exiger « HSBC » vidait le
+     * calendrier 2027. « BWF Tour Super 100 » (sans « World ») reste exclu.
+     */
+    private static final Pattern WORLD_TOUR =
+            Pattern.compile("^(?:\\S+ ){0,3}?bwf world tour(?: |$)");
 
     /**
      * Libellé de catégorie normalisé : minuscules, accents retirés, tirets typographiques

@@ -110,4 +110,207 @@
   "prize" : "3 500 000 $",
   "start" : "2026-12-09",
   "end" : "2026-12-13"
+}, {
+  "name" : "PETRONAS Malaysia Open 2027",
+  "tier" : "1000",
+  "location" : "Kuala Lumpur, MAS",
+  "prize" : "2 000 000 $",
+  "start" : "2027-01-21",
+  "end" : "2027-01-31"
+}, {
+  "name" : "YONEX India Open 2027",
+  "tier" : "750",
+  "location" : "New Delhi, IND",
+  "prize" : "1 100 000 $",
+  "start" : "2027-02-02",
+  "end" : "2027-02-07"
+}, {
+  "name" : "DAIHATSU Indonesia Masters 2027",
+  "tier" : "500",
+  "location" : "Jakarta, INA",
+  "prize" : "560 000 $",
+  "start" : "2027-02-09",
+  "end" : "2027-02-14"
+}, {
+  "name" : "Thailand Masters 2027",
+  "tier" : "300",
+  "location" : "Bangkok, THA",
+  "prize" : "290 000 $",
+  "start" : "2027-02-16",
+  "end" : "2027-02-21"
+}, {
+  "name" : "YONEX German Open 2027",
+  "tier" : "500",
+  "location" : "Mulheim, GER",
+  "prize" : "560 000 $",
+  "start" : "2027-02-23",
+  "end" : "2027-02-28"
+}, {
+  "name" : "All England Open Badminton Championships 2027",
+  "tier" : "1000",
+  "location" : "Birmingham, ENG",
+  "prize" : "2 000 000 $",
+  "start" : "2027-03-04",
+  "end" : "2027-03-14"
+}, {
+  "name" : "YONEX Swiss Open 2027",
+  "tier" : "300",
+  "location" : "Basel, SUI",
+  "prize" : "290 000 $",
+  "start" : "2027-03-16",
+  "end" : "2027-03-21"
+}, {
+  "name" : "Orleans Masters 2027",
+  "tier" : "300",
+  "location" : "Orleans, FRA",
+  "prize" : "290 000 $",
+  "start" : "2027-03-23",
+  "end" : "2027-03-28"
+}, {
+  "name" : "Taipei Open 2027",
+  "tier" : "300",
+  "location" : "Taipei, TPE",
+  "prize" : "290 000 $",
+  "start" : "2027-05-04",
+  "end" : "2027-05-09"
+}, {
+  "name" : "Korea Open 2027",
+  "tier" : "500",
+  "location" : "TBC, KOR",
+  "prize" : "560 000 $",
+  "start" : "2027-05-11",
+  "end" : "2027-05-16"
+}, {
+  "name" : "Hong Kong Open 2027",
+  "tier" : "750",
+  "location" : "Hong Kong, HKG",
+  "prize" : "1 100 000 $",
+  "start" : "2027-05-18",
+  "end" : "2027-05-23"
+}, {
+  "name" : "Indonesia Open 2027",
+  "tier" : "1000",
+  "location" : "Jakarta, INA",
+  "prize" : "2 000 000 $",
+  "start" : "2027-05-27",
+  "end" : "2027-06-06"
+}, {
+  "name" : "Singapore Badminton Open 2027",
+  "tier" : "500",
+  "location" : "Singapore, SGP",
+  "prize" : "560 000 $",
+  "start" : "2027-06-08",
+  "end" : "2027-06-13"
+}, {
+  "name" : "YONEX Canada Open 2027",
+  "tier" : "300",
+  "location" : "Mississauga, CAN",
+  "prize" : "290 000 $",
+  "start" : "2027-06-29",
+  "end" : "2027-07-04"
+}, {
+  "name" : "US Open 2027",
+  "tier" : "300",
+  "location" : "Los Angeles, USA",
+  "prize" : "290 000 $",
+  "start" : "2027-07-06",
+  "end" : "2027-07-11"
+}, {
+  "name" : "BWF World Championships 2027",
+  "tier" : "monde",
+  "location" : "Mississauga, CAN",
+  "prize" : "—",
+  "start" : "2027-07-14",
+  "end" : "2027-07-25"
+}, {
+  "name" : "Macau Open 2027",
+  "tier" : "300",
+  "location" : "Macau, MAC",
+  "prize" : "290 000 $",
+  "start" : "2027-08-03",
+  "end" : "2027-08-08"
+}, {
+  "name" : "Thailand Open 2027",
+  "tier" : "500",
+  "location" : "Bangkok, THA",
+  "prize" : "560 000 $",
+  "start" : "2027-08-10",
+  "end" : "2027-08-15"
+}, {
+  "name" : "Malaysia Masters 2027",
+  "tier" : "500",
+  "location" : "Kuala Lumpur, MAS",
+  "prize" : "560 000 $",
+  "start" : "2027-08-17",
+  "end" : "2027-08-22"
+}, {
+  "name" : "Japan Open 2027",
+  "tier" : "750",
+  "location" : "Tokyo, JPN",
+  "prize" : "1 100 000 $",
+  "start" : "2027-08-24",
+  "end" : "2027-08-29"
+}, {
+  "name" : "China Open 2027",
+  "tier" : "1000",
+  "location" : "Chengdu, CHN",
+  "prize" : "2 000 000 $",
+  "start" : "2027-09-02",
+  "end" : "2027-09-12"
+}, {
+  "name" : "Arctic Open 2027",
+  "tier" : "500",
+  "location" : "Vantaa, FIN",
+  "prize" : "560 000 $",
+  "start" : "2027-09-28",
+  "end" : "2027-10-03"
+}, {
+  "name" : "French Open 2027",
+  "tier" : "750",
+  "location" : "Paris, FRA",
+  "prize" : "1 100 000 $",
+  "start" : "2027-10-05",
+  "end" : "2027-10-10"
+}, {
+  "name" : "VICTOR Denmark Open 2027",
+  "tier" : "1000",
+  "location" : "Odense, DEN",
+  "prize" : "2 000 000 $",
+  "start" : "2027-10-14",
+  "end" : "2027-10-24"
+}, {
+  "name" : "HYLO Open 2027",
+  "tier" : "300",
+  "location" : "Saarbrucken, GER",
+  "prize" : "290 000 $",
+  "start" : "2027-10-26",
+  "end" : "2027-10-31"
+}, {
+  "name" : "China Masters 2027",
+  "tier" : "750",
+  "location" : "Shenzhen, CHN",
+  "prize" : "1 100 000 $",
+  "start" : "2027-11-02",
+  "end" : "2027-11-07"
+}, {
+  "name" : "Kumamoto Masters Japan 2027",
+  "tier" : "500",
+  "location" : "Kumamoto, JPN",
+  "prize" : "560 000 $",
+  "start" : "2027-11-09",
+  "end" : "2027-11-14"
+}, {
+  "name" : "Australian Badminton Open 2027",
+  "tier" : "500",
+  "location" : "Sydney, AUS",
+  "prize" : "560 000 $",
+  "start" : "2027-11-16",
+  "end" : "2027-11-21"
+}, {
+  "name" : "BWF World Tour Finals 2027",
+  "tier" : "wtf",
+  "location" : "TBC",
+  "prize" : "—",
+  "start" : "2027-12-01",
+  "end" : "2027-12-05"
 } ]

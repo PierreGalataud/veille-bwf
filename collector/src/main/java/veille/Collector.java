@@ -18,7 +18,8 @@ import java.util.Map;
  * Collecteur v2 — orchestration du pipeline (cf. CLAUDE.md, carte des sources).
  *
  * <pre>
- *   BwfCalendar     — calendrier World Tour (source PRIMAIRE : échec = exit 1)
+ *   BwfCalendar     — calendrier World Tour, repli sur l'année suivante en fin de
+ *                     saison (source PRIMAIRE : échec = exit 1)
  *   WikiTournament  — frenchStatus depuis les tableaux Wikipédia (Source A, best-effort)
  *   PlayerResults   — players[] via WikiPlayer (rank d'infobox + prose→Haiku, Source B)
  *   DataJson        — le contrat data.json, sérialisé par Jackson
@@ -62,14 +63,10 @@ public class Collector {
 
     /** Même chose à date IMPOSÉE : rejoue un run d'un jour donné (vérifications). */
     static String buildData(LocalDate today) throws Exception {
-        List<Tournament> fetched = BwfCalendar.fetchTournaments();
-
-        if (fetched.isEmpty()) {
-            // Soit la page a changé de structure, soit le fetch a renvoyé une
-            // page vide/erreur : on refuse d'écrire un data.json vide.
-            throw new IllegalStateException(
-                    "aucun tournoi World Tour extrait — structure de page changée ou réponse invalide");
-        }
+        // Saison de « today », ou la suivante si elle est finie (cf. fetchSeason).
+        // Page invalide, ou aucun tournoi retenu sur les deux années -> exception
+        // (message distinct selon le cas) : on refuse d'écrire un data.json vide.
+        List<Tournament> fetched = BwfCalendar.fetchTournaments(today);
 
         // La source ne publie que les tournois À VENIR : une édition disparaît du
         // calendrier dès sa finale jouée. On la garde en mémoire (cf.
