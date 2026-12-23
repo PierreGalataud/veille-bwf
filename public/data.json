@@ -1,6 +1,6 @@
 {
-  "generatedAt" : "2026-12-12T21:50:49.554686260Z",
-  "weekLabel" : "Semaine du 7 – 13 décembre 2026",
+  "generatedAt" : "2026-12-23T13:45:37.501651933Z",
+  "weekLabel" : "Semaine du 21 – 27 décembre 2026",
   "current" : [ {
     "name" : "HSBC BWF World Tour Finals 2026",
     "tier" : "wtf",
@@ -8,9 +8,30 @@
     "dates" : "9 – 13 décembre 2026",
     "prize" : "3 500 000 $",
     "timezone" : "—",
-    "dayLabel" : "Jour 4 / 5 · 12 décembre",
-    "status" : "en_cours",
-    "champions" : null,
+    "dayLabel" : "Terminé · 13 décembre",
+    "status" : "termine",
+    "champions" : {
+      "ms" : {
+        "name" : "Anders Antonsen",
+        "country" : "DEN"
+      },
+      "ws" : {
+        "name" : "Wang Zhiyi",
+        "country" : "CHN"
+      },
+      "md" : {
+        "name" : "Kim Won-ho / Seo Seung-jae",
+        "country" : "KOR"
+      },
+      "wd" : {
+        "name" : "Liu Shengshu / Tan Ning",
+        "country" : "CHN"
+      },
+      "xd" : {
+        "name" : "Feng Yanzhe / Huang Dongping",
+        "country" : "CHN"
+      }
+    },
     "seeds" : [ ],
     "frenchStatus" : {
       "present" : true,
@@ -21,7 +42,7 @@
   } ],
   "players" : [ {
     "name" : "Alex Lanier",
-    "rank" : "#6 mondial",
+    "rank" : "#4 mondial",
     "lines" : [ {
       "label" : "Dernier",
       "date" : "13 – 18 octobre",
@@ -73,7 +94,7 @@
     } ]
   }, {
     "name" : "Christo Popov",
-    "rank" : "#2 mondial",
+    "rank" : "#5 mondial",
     "lines" : [ {
       "label" : "Dernier",
       "date" : "20 – 25 octobre",
@@ -124,5 +145,150 @@
       "value" : "German Open · Vainqueur"
     } ]
   } ],
-  "upcoming" : [ ]
+  "upcoming" : [ {
+    "dates" : "21 – 31 janvier",
+    "name" : "PETRONAS Malaysia Open 2027",
+    "tier" : "1000",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "2 – 7 février",
+    "name" : "YONEX India Open 2027",
+    "tier" : "750",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "9 – 14 février",
+    "name" : "DAIHATSU Indonesia Masters 2027",
+    "tier" : "500",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "16 – 21 février",
+    "name" : "Thailand Masters 2027",
+    "tier" : "300",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "23 – 28 février",
+    "name" : "YONEX German Open 2027",
+    "tier" : "500",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "4 – 14 mars",
+    "name" : "All England Open Badminton Championships 2027",
+    "tier" : "1000",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "16 – 21 mars",
+    "name" : "YONEX Swiss Open 2027",
+    "tier" : "300",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "23 – 28 mars",
+    "name" : "Orleans Masters 2027",
+    "tier" : "300",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "4 – 9 mai",
+    "name" : "Taipei Open 2027",
+    "tier" : "300",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "11 – 16 mai",
+    "name" : "Korea Open 2027",
+    "tier" : "500",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "18 – 23 mai",
+    "name" : "Hong Kong Open 2027",
+    "tier" : "750",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "27 mai – 6 juin",
+    "name" : "Indonesia Open 2027",
+    "tier" : "1000",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "8 – 13 juin",
+    "name" : "Singapore Badminton Open 2027",
+    "tier" : "500",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "29 juin – 4 juillet",
+    "name" : "YONEX Canada Open 2027",
+    "tier" : "300",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "6 – 11 juillet",
+    "name" : "US Open 2027",
+    "tier" : "300",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "14 – 25 juillet",
+    "name" : "BWF World Championships 2027",
+    "tier" : "monde",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "3 – 8 août",
+    "name" : "Macau Open 2027",
+    "tier" : "300",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "10 – 15 août",
+    "name" : "Thailand Open 2027",
+    "tier" : "500",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "17 – 22 août",
+    "name" : "Malaysia Masters 2027",
+    "tier" : "500",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "24 – 29 août",
+    "name" : "Japan Open 2027",
+    "tier" : "750",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "2 – 12 septembre",
+    "name" : "China Open 2027",
+    "tier" : "1000",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "28 septembre – 3 octobre",
+    "name" : "Arctic Open 2027",
+    "tier" : "500",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "5 – 10 octobre",
+    "name" : "French Open 2027",
+    "tier" : "750",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "14 – 24 octobre",
+    "name" : "VICTOR Denmark Open 2027",
+    "tier" : "1000",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "26 – 31 octobre",
+    "name" : "HYLO Open 2027",
+    "tier" : "300",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "2 – 7 novembre",
+    "name" : "China Masters 2027",
+    "tier" : "750",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "9 – 14 novembre",
+    "name" : "Kumamoto Masters Japan 2027",
+    "tier" : "500",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "16 – 21 novembre",
+    "name" : "Australian Badminton Open 2027",
+    "tier" : "500",
+    "french" : "FR : à confirmer"
+  }, {
+    "dates" : "1 – 5 décembre",
+    "name" : "BWF World Tour Finals 2027",
+    "tier" : "wtf",
+    "french" : "FR : à confirmer"
+  } ]
 }
